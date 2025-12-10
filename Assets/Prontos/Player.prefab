@@ -189,7 +189,9 @@ GameObject:
   - component: {fileID: 6653055602680758799}
   - component: {fileID: 1671107271}
   - component: {fileID: 1554698855094583925}
+  - component: {fileID: 9131577686218080297}
   - component: {fileID: 7467964981767890218}
+  - component: {fileID: 388830466126503654}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -352,44 +354,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   arqueiroController: {fileID: 9100000, guid: 2efc5a6972760ba4d95116311cb9de56, type: 2}
   classPlayer: 0
-  bossStatus: 000000000000000000000000
-  bossZoneStatus: 0
-  hab: {fileID: 0}
-  mov: {x: 0, y: 0}
-  m_speed: 4
-  m_animator: {fileID: 0}
-  m_timeSinceAttack: 0
-  m_timeDeath: 0
-  m_isHurt: 0
-  m_fight: 10
-  direction: 0
-  m_isHab: 0
+  status: {fileID: 6653055602680758792}
+  hab: {fileID: 6653055602680758796}
+  arrowPool: {fileID: 9131577686218080297}
+  startPoint: {fileID: 0}
+  menuMorte: {fileID: 0}
+  sfxSource: {fileID: 7467964981767890218}
+  walkSource: {fileID: 388830466126503654}
+  somAttack: {fileID: 8300000, guid: d86333984b6feb64a82b58b8c216534b, type: 3}
+  somDash: {fileID: 8300000, guid: ab0cba52d53cb0945910b8e1d0fdbcbe, type: 3}
+  somDeath: {fileID: 8300000, guid: fd3be631332cd0f4eb8d6f552132bfb6, type: 3}
+  somWalk: {fileID: 8300000, guid: 03f3546a9c071d247bbd691ba5baa4dc, type: 3}
+  somCura: {fileID: 8300000, guid: 75d1c9220bb76af419ff62ec8ba82fdb, type: 3}
+  somBombThrow: {fileID: 8300000, guid: ba283708a1ba67f488b28c704c96e95c, type: 3}
+  somQuest: {fileID: 8300000, guid: c2ed07d6c78c5984d8cd3c04d118f4ef, type: 3}
   attackPoint_Right: {fileID: 6653055603412074150}
   attackPoint_Left: {fileID: 6653055601904320740}
   attackPoint_Top: {fileID: 6653055603635161867}
   attackPoint_Bottom: {fileID: 6653055601799277048}
-  attackPoint: {fileID: 6653055601799277048}
-  radius: 0.4
   enemies:
     serializedVersion: 2
     m_Bits: 8
   bosses:
     serializedVersion: 2
     m_Bits: 128
+  radius: 0.4
   damage: 20
-  secondAttack: 0
-  arrow: {fileID: 770372792095794774, guid: 45da0f96f7569aa40b0281a36b844a07, type: 3}
-  menuMorte: {fileID: 0}
-  morte: 0
+  arrowPrefab: {fileID: 770372792095794774, guid: 45da0f96f7569aa40b0281a36b844a07, type: 3}
+  mov: {x: 0, y: 0}
+  baseSpeed: 4
+  m_speed: 4
+  m_animator: {fileID: 0}
+  runMultiplier: 1.5
+  runStaminaCost: 15
+  canRun: 1
+  m_isHurt: 0
+  m_isHab: 0
   isShelding: 0
-  audio: {fileID: 7467964981767890218}
-  somAttack: {fileID: 8300000, guid: d86333984b6feb64a82b58b8c216534b, type: 3}
-  somBombThrow: {fileID: 8300000, guid: ba283708a1ba67f488b28c704c96e95c, type: 3}
-  somCura: {fileID: 8300000, guid: 75d1c9220bb76af419ff62ec8ba82fdb, type: 3}
-  somDash: {fileID: 8300000, guid: ab0cba52d53cb0945910b8e1d0fdbcbe, type: 3}
-  somDeath: {fileID: 8300000, guid: fd3be631332cd0f4eb8d6f552132bfb6, type: 3}
-  somQuest: {fileID: 8300000, guid: c2ed07d6c78c5984d8cd3c04d118f4ef, type: 3}
-  somWalk: {fileID: 8300000, guid: 03f3546a9c071d247bbd691ba5baa4dc, type: 3}
+  secondAttack: 0
+  m_timeSinceAttack: 0
+  m_fight: 10
+  direction: 0
+  bossStatus: 000000000000000000000000
+  bossZoneStatus: 0
+  m_timeDeath: 0
 --- !u!114 &6653055602680758792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -405,25 +413,12 @@ MonoBehaviour:
   vida: 0
   energy: 0
   stamina: 0
+  baseDano: 20
   Dano: 0
-  dano: 0
   Vitalidade: 0
-  vida_max: 0
-  resistence: 0
   Inteligencia: 0
-  energy_max: 0
-  energy_regen: 0
-  CD_hab_charging: 0
   Agilidade: 0
-  moveSpeed: 0
-  attackSpeed: 0
-  cd_attack: 0
-  CD_hab: 0
-  stamina_max: 0
-  stamina_regen: 0
   Destreza: 0
-  critico: 0
-  letalidade: 0
   lvl: 0
   lvl_max: 30
   exp: 0
@@ -457,24 +452,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f071a2e440521a640b2b1d948118e7a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Q_Aura: {fileID: 6653055602631211872}
-  Sprite_Q: {fileID: 0}
-  ChargingSprite_Q: {fileID: 0}
-  Sprite_E: {fileID: 0}
-  ChargingSprite_E: {fileID: 0}
-  R_CD: 0
-  R_count: 0
-  R_Aura: {fileID: 8159966261215810124}
-  Sprite_R: {fileID: 0}
-  ChargingSprite_R: {fileID: 0}
-  minion: {fileID: 8667356596500962442, guid: 8ac7fb40d90fc534d85d391d607a6a64, type: 3}
-  lock_Enemy: {fileID: 0}
+  player: {fileID: 6653055602680758795}
+  status: {fileID: 6653055602680758792}
+  ultimate: {fileID: 6653055602680758798}
   enemies:
     serializedVersion: 2
     m_Bits: 8
   bosses:
     serializedVersion: 2
     m_Bits: 128
+  Q_CD: 0
+  E_CD: 0
+  R_CD: 0
+  Q_duration: 3.2
+  Q_moveMult: 1.8
+  Q_hitInterval: 0.2
+  Q_energyCost: 300
+  Q_Aura: {fileID: 6653055602631211872}
+  wolfPrefab: {fileID: 8667356596500962442, guid: 8ac7fb40d90fc534d85d391d607a6a64, type: 3}
+  E_spawnCount: 3
+  E_energyCost: 500
+  E_minionOffset: 1.5
+  E_spawnParent: {fileID: 0}
+  wolfPoolSize: 3
+  R_durationMax: 4
+  R_moveMult: 3.2
+  R_hitInterval: 0.16
+  R_maxHits: 9
+  R_searchRadius: 6
+  R_energyCost: 900
+  R_Aura: {fileID: 8159966261215810124}
+  R_count: 0
+  Sprite_Q: {fileID: 0}
+  Sprite_E: {fileID: 0}
+  Sprite_R: {fileID: 0}
+  ChargingSprite_Q: {fileID: 0}
+  ChargingSprite_E: {fileID: 0}
+  ChargingSprite_R: {fileID: 0}
 --- !u!114 &6653055602680758798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,8 +544,117 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cba939663a146c44abef3953a0c6724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  classPlayer: 0
+--- !u!114 &9131577686218080297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6653055602680758898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5b49e19e0bb4aa47a4ae58ede24ce32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arrowPrefab: {fileID: 770372792095794774, guid: 45da0f96f7569aa40b0281a36b844a07, type: 3}
+  poolSize: 20
 --- !u!82 &7467964981767890218
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6653055602680758898}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.15
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 0
+  DopplerLevel: 1
+  MinDistance: 0
+  MaxDistance: 0.01
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &388830466126503654
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
